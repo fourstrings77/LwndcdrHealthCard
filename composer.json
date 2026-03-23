@@ -1,0 +1,28 @@
+{
+    "name": "lwndcdr-health-card/health-card",
+    "description": "lwndcdr-health-card/health-card",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "~6.7.0",
+        "frosh/tools": "^3.4"
+    },
+    "extra": {
+        "shopware-plugin-class": "Lwndcdr\\HealthCard\\HealthCard",
+        "label": {
+            "de-DE": "Vitalzeichen deines Shops",
+            "en-GB": "Health Card for the Admin"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Lwndcdr\\HealthCard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lwndcdr\\HealthCard\\Tests\\": "tests/"
+        }
+    }
+}

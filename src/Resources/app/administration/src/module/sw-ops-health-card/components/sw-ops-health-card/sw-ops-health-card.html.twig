@@ -1,0 +1,73 @@
+{% block sw_ops_health_card %}
+<div class="sw-ops-health-card">
+
+    <div class="sw-ops-health-card__header">
+        <div class="sw-ops-health-card__title">
+            <span class="sw-ops-health-card__indicator" :style="{ backgroundColor: statusColor }"></span>
+            System Health
+            <span class="sw-ops-health-card__status-label" :class="`is--${overallStatus}`">
+                {{ statusLabel }}
+            </span>
+        </div>
+        <div class="sw-ops-health-card__actions">
+            <span v-if="lastUpdated" class="sw-ops-health-card__last-updated">
+                {{ formatTime(lastUpdated) }}
+            </span>
+            <sw-button size="small" :isLoading="isLoading" @click="fetchData">
+                <sw-icon name="regular-undo" small />
+            </sw-button>
+        </div>
+    </div>
+
+    <sw-loader v-if="isLoading && !lastUpdated" />
+
+    <template v-else>
+
+        {# ── Message Queue ── #}
+        <div class="sw-ops-health-card__section">
+            <div class="sw-ops-health-card__section-title">Message Queue</div>
+
+            <div v-if="queue.length === 0" class="sw-ops-health-card__empty">
+                Keine Daten
+            </div>
+
+            <div v-for="q in queue" :key="q.name" class="sw-ops-health-card__queue-row">
+                <span class="sw-ops-health-card__queue-name">{{ q.name }}</span>
+                <span
+                    class="sw-ops-health-card__queue-size"
+                    :class="{
+                        'is--failed': q.name === 'failed' && q.size > 0,
+                        'is--warning': q.name !== 'failed' && q.size > 500,
+                    }"
+                >
+                    {{ q.size }}
+                </span>
+            </div>
+        </div>
+
+        {# ── Scheduled Tasks (nur kritische) ── #}
+        <div class="sw-ops-health-card__section">
+            <div class="sw-ops-health-card__section-title">
+                Scheduled Tasks
+                <span v-if="criticalTasks.length > 0" class="sw-ops-health-card__badge is--critical">
+                    {{ criticalTasks.length }} stuck
+                </span>
+            </div>
+
+            <div v-if="criticalTasks.length === 0" class="sw-ops-health-card__ok-hint">
+                ✓ Keine hängenden Tasks
+            </div>
+
+            <div v-for="task in criticalTasks" :key="task.id" class="sw-ops-health-card__task-row">
+                <span class="sw-ops-health-card__task-name">{{ task.name }}</span>
+                <span class="sw-ops-health-card__task-status" :class="'is--' + task.status">{{ task.status }}</span>
+                <span class="sw-ops-health-card__task-last-run">
+                    Zuletzt: {{ formatTime(task.lastExecutionTime) }}
+                </span>
+            </div>
+        </div>
+
+    </template>
+
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+# Composer
+/vendor/
+/composer.lock
+
+# npm / Node
+**/node_modules/
+
+# Build artifacts & compiled assets
+/src/Resources/public/
+
+# Vite cache
+**/.vite/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
