@@ -203,9 +203,11 @@ bin/console plugin:install --activate SwOpsHealthCard
 # Administration neu bauen (nach JS-Änderungen)
 bin/build-administration.sh
 
-# Oder im Watch-Modus
-cd vendor/shopware/administration/Resources/app/administration
-npm run dev
+# Admin-Watcher starten (empfohlen für lokale Entwicklung)
+ddev admin-watcher LwndcdrHealthCard
+
+# shopware-cli ist im Container verfügbar, z.B. für Extension-Builds:
+ddev exec shopware-cli extension build .
 ```
 
 FroshTools muss in der Instanz installiert und aktiv sein. Ohne FroshTools schlägt der API-Call fehl und die Komponente zeigt eine Notification-Error.

@@ -6,7 +6,7 @@
 **/node_modules/
 
 # Build artifacts & compiled assets
-/src/Resources/public/
+#/src/Resources/public/
 
 # Vite cache
 **/.vite/
