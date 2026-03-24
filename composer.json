@@ -1,18 +1,35 @@
 {
     "name": "lwndcdr-health-card/health-card",
-    "description": "lwndcdr-health-card/health-card",
+    "description": "Health Card plugin for the Shopware Admin providing diagnostics and monitoring of your shop's vital signs and system health.",
     "type": "shopware-platform-plugin",
     "version": "1.0.0",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Lwndcdr",
+            "role": "Developer"
+        }
+    ],
     "require": {
-        "shopware/core": "~6.7.0",
-        "frosh/tools": "^3.4"
+        "shopware/core": "~6.7.0"
     },
     "extra": {
         "shopware-plugin-class": "Lwndcdr\\HealthCard\\HealthCard",
         "label": {
             "de-DE": "Vitalzeichen deines Shops",
             "en-GB": "Health Card for the Admin"
+        },
+        "description": {
+            "de-DE": "Vitalzeichen-Übersicht für das Shopware-Admin mit Echtzeit-Diagnosen und Überwachung der wichtigsten Shop-Kennzahlen, Performance-Metriken und Systemstatus.",
+            "en-GB": "Health Card for the Shopware Admin providing real-time diagnostics and monitoring of your shop's vital signs, performance metrics, and system health status."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://lowendcoder.dev",
+            "en-GB": "https://lowendcoder.dev"
+        },
+        "supportLink": {
+            "de-DE": "https://github.com/fourstrings77/LwndcdrHealthCard/issues",
+            "en-GB": "https://github.com/fourstrings77/LwndcdrHealthCard/issues"
         }
     },
     "autoload": {
